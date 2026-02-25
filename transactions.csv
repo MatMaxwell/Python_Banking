@@ -1,0 +1,7 @@
+account_id, owner_name, balance, tx_type, tx_amount, tx_date
+571323,Matthew Maxwell,450.0,deposit,500.0,2026-02-24
+571323,Matthew Maxwell,450.0,withdrawl,50.0,2026-02-24
+869212,Jacob Jones,50.0,deposit,50.0,2026-02-24
+428414,Matthew Maxwell,450.0,deposit,500.0,2026-02-24
+428414,Matthew Maxwell,450.0,withdrawl,50.0,2026-02-24
+662722,Jacob Jones,50.0,deposit,50.0,2026-02-24

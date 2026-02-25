@@ -20,4 +20,7 @@ Development Phase:
 5. Bank Class as a central manager of all accounts. 
 6. Maximum 1,000,000 accounts on this system
 7. Added Create Account and Get Account methods in the bank class
-8. 
+8. Looking to redoing some things because things are a little shady: def __str__  or def__repr__
+9. Issues with updating the objects. 
+10. Made the descision since a transfer is just a deposit and a withdrawl and i'm resuing those functions we are not going to a have a specific transfer transaction
+11. Transactions: Transfer could be a good implementation but for now we are chillin. 
