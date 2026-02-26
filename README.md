@@ -14,7 +14,7 @@ Setup Environment:
 
 Development Phase:
 1. Create Type and Account Class
-2. Create Getters and Setter so we can access and test these classes
+2. Create Getters and Setter so we can access and test these classes --> This ended up not being that important python != java
 3. Do we need setters for the transaction class? Probably not but we will see
 4. One issue: Sending Transaction objects into a list. (This will prob be a problem later) ... moving on
 5. Bank Class as a central manager of all accounts. 
@@ -24,3 +24,5 @@ Development Phase:
 9. Issues with updating the objects. 
 10. Made the descision since a transfer is just a deposit and a withdrawl and i'm resuing those functions we are not going to a have a specific transfer transaction
 11. Transactions: Transfer could be a good implementation but for now we are chillin. 
+12. Ended up creating the interface. Had some issues. Program was trying to access
+13. Need to focus on creating a method of saving all information to the CSV file.  

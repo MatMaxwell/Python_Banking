@@ -2,6 +2,7 @@
 from datetime import date
 from random import randint
 import csv
+import sys
 
 FILENAME = "transactions.csv"
 
@@ -16,22 +17,22 @@ class Transaction:
             raise(ValueError)
         self.amount = amount
         self.date = date
-    
+
     def get_type(self):
         """Returning the type: (deposit, withdrawl, transfer)"""
         return self.type
-    
+
     def get_amount(self):
         """Returning the amount: float"""
         return self.amount
-    
+
     def get_date(self):
         """Returning the date: date"""
         return self.date
-    
+
     def get_info(self):
         return [self.type, self.amount, self.date]
-    
+
 
 class Account:
     """Creating a single instance of an Account"""
@@ -120,17 +121,15 @@ class Bank:
     
     def get_account(self, account_id):
         try:
-            if self.accounts[account_id] != None:
-                return self.accounts[account_id].get_info()
-        except KeyError:
-            return "Account does not exist."
+            return self.accounts[account_id].get_info()
+        except (KeyError, AttributeError):
+            return None
         
     def get_account_obj(self, account_id):
         try:
-            if self.accounts[account_id] != None:
-                return self.accounts[account_id]
-        except KeyError:
-            return "Account does not exist."
+            return self.accounts[account_id]
+        except (KeyError, AttributeError):
+            return None
             
     def list_accounts(self):
         accounts_list = []
@@ -158,22 +157,85 @@ class Bank:
             writer = csv.writer(csvfile)
             for transaction in transactions:
                 writer.writerow(transaction) 
-        
-
+               
 def main():
     DATA_FILE = "transactions.csv"
+    bank = Bank()
     
+    print("----Bank of Maxwell----")
     
-    MaxBank = Bank()
-    Account_1 = MaxBank.create_account("Matthew Maxwell")
-    Account_2 = MaxBank.create_account("Jacob Jones")
-    Account_1.deposit(500)
-    MaxBank.list_accounts()
-    Account_1.transfer(50, Account_2)
-    MaxBank.list_accounts()
-    MaxBank.list_transactions()
-    MaxBank.save_to_csv(DATA_FILE)
+    while True:
+        print("-----------------------")
+        print("1.Create Account\n"
+              "2.Deposit\n"
+              "3.Withdrawl\n"
+              "4.Transfer\n"
+              "5.View Transaction History\n"
+              "6.List all Accounts\n"
+              "7.Exit System")
+        try:
+            user_input = int(input())
+        except ValueError:
+            print("Invalid Keystroke")
+       
+        if user_input == 1:
+            print("What is the Name for the account?")
+            name = input()
+            print("-----------------------")
+            bank.create_account(name)
+        
+        elif user_input == 2:
+            print("What is your account ID?")
+            account_id = int(input())
+            print("What is the amount you want to deposit?")
+            amount =  float(input())
+            account = bank.get_account_obj(account_id)
+            if account == None:
+                print("Account does not exist.")
+            else:
+                account.deposit(amount)
 
+        elif user_input == 3:
+            print("What is your account ID?")
+            account_id = int(input())
+            print("What is the amount you want to withdrawl?")
+            amount =  float(input())
+            account = bank.get_account_obj(account_id)
+            if account == None:
+                print("Account does not exist.")
+            else:
+                account.withdrawl(amount)
 
+        elif user_input == 4:
+            print("What is your account ID?")
+            account_id = int(input())
+            print("What is the ID of the account you want to transfer to?")
+            other_id = int(input())
+            print("What is the amount you want to transfer?")
+            amount = float(input())
+            
+            account = bank.get_account_obj(account_id)
+            other_account = bank.get_account_obj(other_id)
+            
+            if account == None or other_account == None:
+                print("Account does not exist.")
+            else:
+                account.transfer(amount, other_account)
+
+        elif user_input == 5:
+            bank.list_transactions()
+        
+        elif user_input == 6:
+            bank.list_accounts()
+        
+        elif user_input ==7:
+            sys.exit()
+        
+        else:
+            print("Invalid Keystroke")
+
+def debug():
+    pass
+        
 if __name__ == "__main__":
     main()
