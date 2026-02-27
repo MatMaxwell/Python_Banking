@@ -25,4 +25,13 @@ Development Phase:
 10. Made the descision since a transfer is just a deposit and a withdrawl and i'm resuing those functions we are not going to a have a specific transfer transaction
 11. Transactions: Transfer could be a good implementation but for now we are chillin. 
 12. Ended up creating the interface. Had some issues. Program was trying to access
-13. Need to focus on creating a method of saving all information to the CSV file.  
+13. Need to focus on creating a method of saving all information to the CSV file. 
+14. We need to recover all transactions and account objects. 
+15. Solution. We save everything in the program at one time to the csv file | Exit | at load we rebuild all objects and add them to the Bank.
+16. When we are about to write all of the data to the csv again we delete all the previous data. 
+17. If you make an account but don't perform a transaction then your account will not be saved. We need an initial deposit.  
+18. Breakthrough moment. Pushed through. This we have a pretty good program so far. I'm trying to get it to crash but it wont. 
+19. Testing this with bigger CSV files. Added a bunch of try except blocks to prevent crash. 
+20. Added in some more features: My account details, whats my ID, Print statemnet to text file. 
+21. I think this is where we end this project. 
+22. This was a good step into python. 
